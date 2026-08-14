@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StrikeCase</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #090b0e;
+    color: #fff;
+    min-height: 100vh;
+}
+
+header {
+    height: 70px;
+    background: #11151a;
+    border-bottom: 1px solid #292f36;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #f2a900;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.money {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.money span {
+    color: #5cff78;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+    width: 225px;
+    background: #0e1115;
+    border-right: 1px solid #292f36;
+    padding: 20px 14px;
+}
+
+.nav {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 7px;
+    border: none;
+    background: transparent;
+    color: #9098a1;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: .15s;
+}
+
+.nav:hover,
+.nav.active {
+    background: #1b2027;
+    color: white;
+}
+
+.main {
+    flex: 1;
+    padding: 35px;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #89919a;
+    margin-bottom: 30px;
+}
+
+.hero {
+    background:
+        linear-gradient(135deg, rgba(242,169,0,.08), transparent),
+        linear-gradient(135deg, #171c22, #0e1115);
+    border: 1px solid #292f36;
+    padding: 40px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #969ea7;
+    max-width: 700px;
+    line-height: 1.7;
+}
+
+.primary {
+    margin-top: 20px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 5px;
+    background: #f2a900;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.primary:hover {
+    background: #ffc038;
+    transform: translateY(-1px);
+}
+
+.primary:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: #14181d;
+    border: 1px solid #292f36;
+    padding: 22px;
+    border-radius: 8px;
+}
+
+.stat-title {
+    color: #858d96;
+    font-size: 12px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.match-box {
+    max-width: 750px;
+    background: #15191e;
+    border: 1px solid #30363d;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.match-status {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.match-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.match-detail {
+    background: #101317;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.match-detail small {
+    display: block;
+    color: #777f88;
+    margin-bottom: 5px;
+}
+
+.progress {
+    height: 8px;
+    background: #282e35;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 22px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #f2a900;
+    transition: width .2s;
+}
+
+.case-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.case {
+    width: 300px;
+    background: #15191e;
+    border: 1px solid #343b43;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+}
+
+.case-image {
+    height: 185px;
+    background: linear-gradient(135deg, #242a31, #101317);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.case h2 {
+    margin-bottom: 7px;
+}
+
+.case p {
+    color: #858d96;
+}
+
+.inventory {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.item {
+    background: #15191e;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.weapon {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    background: #101317;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.item-name {
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.item-price {
+    color: #a0a7af;
+    margin-top: 8px;
+}
+
+.rarity {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.common {
+    color: #b7c0ca;
+}
+
+.uncommon {
+    color: #55d66a;
+}
+
+.rare {
+    color: #4aa3ff;
+}
+
+.epic {
+    color: #b15cff;
+}
+
+.legendary {
+    color: #ffb52e;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.shop-item {
+    background: #15191e;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.shop-item .primary {
+    width: 100%;
+}
+
+.empty {
+    background: #14181d;
+    border: 1px dashed #353c44;
+    padding: 35px;
+    border-radius: 8px;
+    color: #777f88;
+}
+
+.section-title {
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+.bank-card {
+    max-width: 600px;
+    background: linear-gradient(135deg, #171d23, #101317);
+    border: 1px solid #343b43;
+    padding: 35px;
+    border-radius: 10px;
+}
+
+.bank-balance {
+    font-size: 48px;
+    font-weight: 800;
+    margin: 10px 0 25px;
+}
+
+.small-text {
+    color: #7e8790;
+    line-height: 1.6;
+}
+
+#caseOpening {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+}
+
+.opening {
+    width: min(900px, 92%);
+    background: #15191e;
+    border: 1px solid #383f47;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.opening h2 {
+    font-size: 25px;
+}
+
+.roulette {
+    height: 155px;
+    overflow: hidden;
+    margin: 28px 0;
+    border-top: 2px solid #f2a900;
+    border-bottom: 2px solid #f2a900;
+    background: #0d1013;
+    position: relative;
+}
+
+.roulette::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    transform: translateX(-50%);
+    background: #fff;
+    box-shadow: 0 0 12px rgba(255,255,255,.7);
+}
+
+.roulette-track {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    height: 100%;
+    transform: translateX(0);
+}
+
+.roulette-item {
+    min-width: 140px;
+    height: 115px;
+    background: #181d22;
+    border: 1px solid #30363d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+.roulette-item .icon {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.result {
+    display: none;
+}
+
+.result .big {
+    font-size: 85px;
+    margin: 10px;
+}
+
+.result h2 {
+    font-size: 30px;
+}
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #171c21;
+    border: 1px solid #39414a;
+    padding: 16px 20px;
+    border-radius: 7px;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: .25s;
+    z-index: 50;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 75px;
+    }
+
+    .nav {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .stats,
+    .match-details {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        STRIKE<span>CASE</span>
+    </div>
+
+    <div class="header-right">
+        <div>
+            LEVEL <b id="headerLevel">1</b>
+        </div>
+
+        <div class="money">
+            BANK:
+            <span id="money">$0.00</span>
+        </div>
+    </div>
+
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <button class="nav active" onclick="showPage('home', this)">
+        🏠 Home
+    </button>
+
+    <button class="nav" onclick="showPage('play', this)">
+        🎮 Play
+    </button>
+
+    <button class="nav" onclick="showPage('shop', this)">
+        🛒 Shop
+    </button>
+
+    <button class="nav" onclick="showPage('cases', this)">
+        📦 Cases
+    </button>
+
+    <button class="nav" onclick="showPage('inventory', this)">
+        🔫 Inventory
+    </button>
+
+    <button class="nav" onclick="showPage('bank', this)">
+        🏦 Bank
+    </button>
+
+    <button class="nav" onclick="showPage('profile', this)">
+        👤 Profile
+    </button>
+
+</aside>
+
+
+<main class="main">
+
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+    <h1>Welcome to StrikeCase</h1>
+
+    <p class="subtitle">
+        Start from nothing. Play matches. Earn money. Build your collection.
+    </p>
+
+    <div class="hero">
+
+        <h2>Build your career.</h2>
+
+        <p>
+            You start with $0.00 and an empty inventory.
+            Complete matches to earn money and gameplay rewards.
+            Collect cases, unlock skins and grow your inventory.
+        </p>
+
+        <button class="primary" onclick="goToPlay()">
+            PLAY YOUR FIRST MATCH
+        </button>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-title">Bank Balance</div>
+            <div class="stat-value" id="homeMoney">$0.00</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-title">Cases</div>
+            <div class="stat-value" id="homeCases">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-title">Inventory</div>
+            <div class="stat-value" id="homeItems">0</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PLAY -->
+
+<section id="play" class="page">
+
+    <h1>Play</h1>
+
+    <p class="subtitle">
+        Complete a match to earn $2.00.
+    </p>
+
+    <div class="match-box">
+
+        <div class="match-status" id="matchStatus">
+            Ready to play.
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="match-details">
+
+            <div class="match-detail">
+                <small>Match Reward</small>
+                <b>$2.00</b>
+            </div>
+
+            <div class="match-detail">
+                <small>Cases</small>
+                <b>Gameplay Reward</b>
+            </div>
+
+            <div class="match-detail">
+                <small>Keys</small>
+                <b>Gameplay Reward</b>
+            </div>
+
+        </div>
+
+        <button
+            class="primary"
+            id="playButton"
+            onclick="startMatch()">
+            START MATCH
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SHOP -->
+
+<section id="shop" class="page">
+
+    <h1>Shop</h1>
+
+    <p class="subtitle">
+        Purchase cosmetics for fixed in-game prices.
+    </p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-title">Balance</div>
+            <div class="stat-value" id="shopMoney">$0.00</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-title">Cases</div>
+            <div class="stat-value" id="shopCases">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-title">Keys</div>
+            <div class="stat-value" id="shopKeys">0</div>
+        </div>
+
+    </div>
+
+
+    <h2 class="section-title">
+        Weapon Skins
+    </h2>
+
+    <div class="shop-grid" id="shopGrid"></div>
+
+</section>
+
+
+<!-- CASES -->
+
+<section id="cases" class="page">
+
+    <h1>Cases</h1>
+
+    <p class="subtitle">
+        Open cases and discover cosmetics you've earned through gameplay.
+    </p>
+
+    <div class="case-layout">
+
+        <div class="case">
+
+            <div class="case-image">
+                📦
+            </div>
+
+            <h2>Strike Case</h2>
+
+            <p>
+                Contains weapon cosmetics.
+            </p>
+
+            <p style="margin-top:15px;">
+                Cases:
+                <b id="caseCount">0</b>
+            </p>
+
+            <p style="margin-top:5px;">
+                Keys:
+                <b id="keyCount">0</b>
+            </p>
+
+            <button
+                class="primary"
+                onclick="openCase()">
+                OPEN CASE
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INVENTORY -->
+
+<section id="inventory" class="page">
+
+    <h1>Inventory</h1>
+
+    <p class="subtitle">
+        Your collected cosmetics.
+    </p>
+
+    <div
+        class="inventory"
+        id="inventoryGrid">
+    </div>
+
+</section>
+
+
+<!-- BANK -->
+
+<section id="bank" class="page">
+
+    <h1>Bank</h1>
+
+    <p class="subtitle">
+        Your in-game financial overview.
+    </p>
+
+    <div class="bank-card">
+
+        <div class="stat-title">
+            CURRENT BALANCE
+        </div>
+
+        <div
+            class="bank-balance"
+            id="bankBalance">
+            $0.00
+        </div>
+
+        <p class="small-text">
+            Money is earned by completing matches.
+            Your balance can be used for fixed-price cosmetics.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="profile" class="page">
+
+    <h1>Profile</h1>
+
+    <p class="subtitle">
+        Your StrikeCase career statistics.
+    </p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-title">Level</div>
+            <div
+                class="stat-value"
+                id="level">
+                1
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-title">Matches Played</div>
+            <div
+                class="stat-value"
+                id="matches">
+                0
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-title">Total Earnings</div>
+            <div
+                class="stat-value"
+                id="earnings">
+                $0.00
+            </div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">
+        Career Progress
+    </h2>
+
+    <div class="match-box">
+
+        <p id="profileProgress">
+            0 / 5 matches until Level 2
+        </p>
+
+        <div class="progress">
+            <div
+                class="progress-bar"
+                id="profileBar">
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+</div>
+
+
+<!-- CASE OPENING -->
+
+<div id="caseOpening">
+
+    <div class="opening">
+
+        <h2 id="openingTitle">
+            OPENING STRIKE CASE
+        </h2>
+
+        <div class="roulette">
+
+            <div
+                class="roulette-track"
+                id="rouletteTrack">
+            </div>
+
+        </div>
+
+        <div
+            class="result"
+            id="result">
+
+            <div
+                class="big"
+                id="resultIcon">
+                🔫
+            </div>
+
+            <h2 id="resultName">
+                Weapon
+            </h2>
+
+            <p
+                id="resultRarity">
+            </p>
+
+            <button
+                class="primary"
+                onclick="closeOpening()">
+                ADD TO INVENTORY
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<script>
+
+/* =========================================================
+   GAME DATA
+========================================================= */
+
+let money = 0;
+let cases = 0;
+let keys = 0;
+
+let matches = 0;
+let earnings = 0;
+let level = 1;
+
+let inventory = [];
+
+let currentReward = null;
+
+
+/* =========================================================
+   SKINS
+========================================================= */
+
+const skins = [
+
+    {
+        name: "Urban Camo",
+        icon: "🔫",
+        rarity: "Common",
+        class: "common"
+    },
+
+    {
+        name: "Desert Strike",
+        icon: "🔫",
+        rarity: "Common",
+        class: "common"
+    },
+
+    {
+        name: "Night Ops",
+        icon: "🔫",
+        rarity: "Uncommon",
+        class: "uncommon"
+    },
+
+    {
+        name: "Crimson",
+        icon: "🔫",
+        rarity: "Rare",
+        class: "rare"
+    },
+
+    {
+        name: "Neon Storm",
+        icon: "🔫",
+        rarity: "Epic",
+        class: "epic"
+    },
+
+    {
+        name: "Golden Phantom",
+        icon: "🔪",
+        rarity: "Legendary",
+        class: "legendary"
+    }
+
+];
+
+
+/* =========================================================
+   SHOP ITEMS
+========================================================= */
+
+const shopItems = [
+
+    {
+        name: "Urban Camo",
+        icon: "🔫",
+        rarity: "Common",
+        class: "common",
+        price: 4
+    },
+
+    {
+        name: "Desert Strike",
+        icon: "🔫",
+        rarity: "Common",
+        class: "common",
+        price: 5
+    },
+
+    {
+        name: "Night Ops",
+        icon: "🔫",
+        rarity: "Uncommon",
+        class: "uncommon",
+        price: 8
+    },
+
+    {
+        name: "Crimson",
+        icon: "🔫",
+        rarity: "Rare",
+        class: "rare",
+        price: 20
+    },
+
+    {
+        name: "Neon Storm",
+        icon: "🔫",
+        rarity: "Epic",
+        class: "epic",
+        price: 75
+    },
+
+    {
+        name: "Golden Phantom",
+        icon: "🔪",
+        rarity: "Legendary",
+        class: "legendary",
+        price: 250
+    }
+
+];
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function showPage(page, button = null) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(p => {
+            p.classList.remove("active");
+        });
+
+    document
+        .getElementById(page)
+        .classList.add("active");
+
+    if(button) {
+
+        document
+            .querySelectorAll(".nav")
+            .forEach(n => {
+                n.classList.remove("active");
+            });
+
+        button.classList.add("active");
+
+    }
+
+    updateUI();
+}
+
+
+function goToPlay() {
+
+    const playButton =
+        document.querySelectorAll(".nav")[1];
+
+    showPage("play", playButton);
+
+}
+
+
+/* =========================================================
+   MATCH SYSTEM
+========================================================= */
+
+function startMatch() {
+
+    const button =
+        document.getElementById("playButton");
+
+    const status =
+        document.getElementById("matchStatus");
+
+    const bar =
+        document.getElementById("progressBar");
+
+    button.disabled = true;
+
+    button.textContent =
+        "MATCH IN PROGRESS...";
+
+    status.textContent =
+        "Finding opponents...";
+
+    bar.style.width = "0%";
+
+    let progress = 0;
+
+    const interval = setInterval(() => {
+
+        progress += 5;
+
+        bar.style.width =
+            progress + "%";
+
+        if(progress < 25) {
+
+            status.textContent =
+                "Warmup...";
+
+        } else if(progress < 50) {
+
+            status.textContent =
+                "Round in progress...";
+
+        } else if(progress < 75) {
+
+            status.textContent =
+                "Fighting for the win...";
+
+        } else if(progress < 100) {
+
+            status.textContent =
+                "Final round...";
+
+        }
+
+        if(progress >= 100) {
+
+            clearInterval(interval);
+
+            completeMatch();
+
+        }
+
+    }, 150);
+
+}
+
+
+function completeMatch() {
+
+    const status =
+        document.getElementById("matchStatus");
+
+    const button =
+        document.getElementById("playButton");
+
+    matches++;
+
+    money += 2;
+
+    earnings += 2;
+
+
+    /*
+       Every 2 completed matches:
+       earn one case and one key.
+    */
+
+    if(matches % 2 === 0) {
+
+        cases++;
+        keys++;
+
+        showToast(
+            "Match complete! +$2.00 • Case + Key earned"
+        );
+
+    } else {
+
+        showToast(
+            "Match complete! +$2.00"
+        );
+
+    }
+
+
+    level =
+        Math.floor(matches / 5) + 1;
+
+
+    status.innerHTML =
+        "MATCH COMPLETE! <strong>+$2.00</strong>";
+
+
+    button.disabled = false;
+
+    button.textContent =
+        "PLAY AGAIN";
+
+
+    updateUI();
+
+}
+
+
+/* =========================================================
+   SHOP
+========================================================= */
+
+function renderShop() {
+
+    const grid =
+        document.getElementById("shopGrid");
+
+    grid.innerHTML = "";
+
+
+    shopItems.forEach((item, index) => {
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "shop-item";
+
+        div.innerHTML = `
+
+            <div class="weapon">
+                ${item.icon}
+            </div>
+
+            <div class="item-name">
+                ${item.name}
+            </div>
+
+            <div class="rarity ${item.class}">
+                ${item.rarity}
+            </div>
+
+            <div class="item-price">
+                $${item.price.toFixed(2)}
+            </div>
+
+            <button
+                class="primary"
+                onclick="buySkin(${index})">
+
+                BUY SKIN
+
+            </button>
+
+        `;
+
+        grid.appendChild(div);
+
+    });
+
+}
+
+
+function buySkin(index) {
+
+    const item =
+        shopItems[index];
+
+
+    if(money < item.price) {
+
+        showToast(
+            "Not enough money for this skin."
+        );
+
+        return;
+
+    }
+
+
+    money -= item.price;
+
+
+    inventory.push({
+
+        name: item.name,
+        icon: item.icon,
+        rarity: item.rarity,
+        class: item.class
+
+    });
+
+
+    showToast(
+        item.name +
+        " purchased for $" +
+        item.price.toFixed(2)
+    );
+
+
+    updateUI();
+
+}
+
+
+/* =========================================================
+   CASE SYSTEM
+========================================================= */
+
+function weightedSkin() {
+
+    const roll =
+        Math.random() * 100;
+
+
+    if(roll < 50)
+        return skins[0];
+
+
+    if(roll < 80)
+        return skins[1];
+
+
+    if(roll < 95)
+        return skins[2];
+
+
+    if(roll < 99)
+        return skins[3];
+
+
+    if(roll < 99.8)
+        return skins[4];
+
+
+    return skins[5];
+
+}
+
+
+function openCase() {
+
+    if(cases <= 0) {
+
+        showToast(
+            "You don't have a case."
+        );
+
+        return;
+
+    }
+
+
+    if(keys <= 0) {
+
+        showToast(
+            "You don't have a key."
+        );
+
+        return;
+
+    }
+
+
+    cases--;
+    keys--;
+
+
+    const overlay =
+        document.getElementById("caseOpening");
+
+    const track =
+        document.getElementById("rouletteTrack");
+
+    const result =
+        document.getElementById("result");
+
+
+    result.style.display =
+        "none";
+
+    track.innerHTML =
+        "";
+
+    overlay.style.display =
+        "flex";
+
+
+    /*
+       Build roulette.
+    */
+
+    for(let i = 0; i < 35; i++) {
+
+        const skin =
+            weightedSkin();
+
+        const element =
+            document.createElement("div");
+
+        element.className =
+            "roulette-item";
+
+        element.innerHTML = `
+
+            <div class="icon">
+                ${skin.icon}
+            </div>
+
+            <small class="${skin.class}">
+                ${skin.name}
+            </small>
+
+        `;
+
+        track.appendChild(element);
+
+    }
+
+
+    const winningSkin =
+        weightedSkin();
+
+
+    const winner =
+        document.createElement("div");
+
+    winner.className =
+        "roulette-item";
+
+    winner.innerHTML = `
+
+        <div class="icon">
+            ${winningSkin.icon}
+        </div>
+
+        <small class="${winningSkin.class}">
+            ${winningSkin.name}
+        </small>
+
+    `;
+
+
+    track.appendChild(winner);
+
+
+    track.style.transition =
+        "none";
+
+    track.style.transform =
+        "translateX(0px)";
+
+
+    setTimeout(() => {
+
+        const distance =
+            3500 + Math.random() * 350;
+
+        track.style.transition =
+            "transform 4.5s cubic-bezier(.08,.7,.1,1)";
+
+        track.style.transform =
+            `translateX(-${distance}px)`;
+
+    }, 100);
+
+
+    setTimeout(() => {
+
+        showResult(winningSkin);
+
+    }, 4800);
+
+}
+
+
+function showResult(skin) {
+
+    currentReward =
+        skin;
+
+
+    document
+        .getElementById("result")
+        .style.display =
+        "block";
+
+
+    document
+        .getElementById("resultIcon")
+        .textContent =
+        skin.icon;
+
+
+    document
+        .getElementById("resultName")
+        .textContent =
+        skin.name;
+
+
+    const rarity =
+        document.getElementById("resultRarity");
+
+
+    rarity.textContent =
+        skin.rarity;
+
+    rarity.className =
+        "rarity " + skin.class;
+
+}
+
+
+function closeOpening() {
+
+    if(currentReward) {
+
+        inventory.push({
+
+            name: currentReward.name,
+            icon: currentReward.icon,
+            rarity: currentReward.rarity,
+            class: currentReward.class
+
+        });
+
+    }
+
+
+    currentReward =
+        null;
+
+
+    document
+        .getElementById("caseOpening")
+        .style.display =
+        "none";
+
+
+    showToast(
+        "Item added to inventory."
+    );
+
+
+    updateUI();
+
+}
+
+
+/* =========================================================
+   INVENTORY
+========================================================= */
+
+function renderInventory() {
+
+    const grid =
+        document.getElementById("inventoryGrid");
+
+    grid.innerHTML =
+        "";
+
+
+    if(inventory.length === 0) {
+
+        grid.innerHTML = `
+
+            <div class="empty">
+                Your inventory is empty.
+                Play matches or buy a fixed-price skin
+                from the shop.
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    inventory.forEach((item, index) => {
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "item";
+
+        div.innerHTML = `
+
+            <div class="weapon">
+                ${item.icon}
+            </div>
+
+            <div class="item-name">
+                ${item.name}
+            </div>
+
+            <div class="rarity ${item.class}">
+                ${item.rarity}
+            </div>
+
+            <div style="
+                margin-top:10px;
+                color:#6f7881;
+                font-size:12px;
+            ">
+                Item #${index + 1}
+            </div>
+
+        `;
+
+        grid.appendChild(div);
+
+    });
+
+}
+
+
+/* =========================================================
+   UI
+========================================================= */
+
+function updateUI() {
+
+    const moneyText =
+        "$" + money.toFixed(2);
+
+
+    document
+        .getElementById("money")
+        .textContent =
+        moneyText;
+
+
+    document
+        .getElementById("homeMoney")
+        .textContent =
+        moneyText;
+
+
+    document
+        .getElementById("shopMoney")
+        .textContent =
+        moneyText;
+
+
+    document
+        .getElementById("bankBalance")
+        .textContent =
+        moneyText;
+
+
+    document
+        .getElementById("homeCases")
+        .textContent =
+        cases;
+
+
+    document
+        .getElementById("homeItems")
+        .textContent =
+        inventory.length;
+
+
+    document
+        .getElementById("shopCases")
+        .textContent =
+        cases;
+
+
+    document
+        .getElementById("shopKeys")
+        .textContent =
+        keys;
+
+
+    document
+        .getElementById("caseCount")
+        .textContent =
+        cases;
+
+
+    document
+        .getElementById("keyCount")
+        .textContent =
+        keys;
+
+
+    document
+        .getElementById("headerLevel")
+        .textContent =
+        level;
+
+
+    document
+        .getElementById("level")
+        .textContent =
+        level;
+
+
+    document
+        .getElementById("matches")
+        .textContent =
+        matches;
+
+
+    document
+        .getElementById("earnings")
+        .textContent =
+        "$" + earnings.toFixed(2);
+
+
+    /*
+       Level progress.
+    */
+
+    const currentLevelMatches =
+        matches % 5;
+
+    const progress =
+        (currentLevelMatches / 5) * 100;
+
+
+    document
+        .getElementById("profileBar")
+        .style.width =
+        progress + "%";
+
+
+    document
+        .getElementById("profileProgress")
+        .textContent =
+        currentLevelMatches +
+        " / 5 matches until Level " +
+        (level + 1);
+
+
+    renderInventory();
+
+    renderShop();
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent =
+        message;
+
+    toast.classList.add("show");
+
+
+    clearTimeout(toastTimer);
+
+
+    toastTimer =
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 3000);
+
+}
+
+
+/* =========================================================
+   START GAME
+========================================================= */
+
+renderShop();
+updateUI();
+
+</script>
+
+</body>
+</html>
